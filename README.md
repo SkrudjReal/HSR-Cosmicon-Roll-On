@@ -6,135 +6,135 @@ Learn more about the recommended Project Setup and IDE Support in the [Vue Docs 
 
 # 🎲 HSR: Cosmicon, Roll On!
 
-> Фанатская веб-реализация мини-игры **"Cosmicon, Roll On!"** из события Honkai: Star Rail (версия 3.x).
-> Проект создаётся в образовательных целях. Все права на оригинальные персонажи и механики принадлежат **HoYoverse / miHoYo**.
+> A fan-made web implementation of the **"Cosmicon, Roll On!"** minigame from a Honkai: Star Rail event (version 3.x).
+> This project is being developed for educational purposes. All rights to the original characters and mechanics belong to **HoYoverse / miHoYo**.
 
 ---
 
-## 📸 Описание
+## 📸 Description
 
-**Cosmicon, Roll On!** — это мультиплеерная мини-игра в стиле карточного дуэля с кубиками из HSR.
-Игроки бросают кубики разных типов (d4, d6, d8...), выбирают карты персонажей с уникальными способностями, атакуют и защищаются, стараясь снизить HP противника до нуля.
+**Cosmicon, Roll On!** is an HSR multiplayer minigame featuring card duels and dice.
+Players roll different types of dice (d4, d6, d8...), choose character cards with unique abilities, attack, and defend, trying to reduce their opponent's HP to zero.
 
-Режимы:
-- **Story Battle** — одиночные бои против AI
-- **Free Co-Op / Random Match** — онлайн ранговые бои
-- **Friends Duel** — приватный матч с другом
+Modes:
+- **Story Battle** — single-player battles against AI
+- **Free Co-Op / Random Match** — online ranked battles
+- **Friends Duel** — a private match with a friend
 
 ---
 
-## 🛠 Стек технологий
+## 🛠 Technology stack
 
-### Фронтенд
-| Технология | Версия | Назначение |
+### Frontend
+| Technology | Version | Purpose |
 |---|---|---|
-| [Vue 3](https://vuejs.org/) | ^3.4 | UI фреймворк, Composition API |
-| [Vite](https://vitejs.dev/) | ^5.x | Сборщик, dev-сервер |
-| [TypeScript](https://www.typescriptlang.org/) | ^5.x | Типизация |
-| [Vue Router 4](https://router.vuejs.org/) | ^4.x | Навигация между экранами |
-| [Pinia](https://pinia.vuejs.org/) | ^2.x | Стейт-менеджмент (игровой стейт) |
-| [VueUse](https://vueuse.org/) | ^10.x | Composition утилиты |
-| SCSS | — | Стили, CSS-переменные |
+| [Vue 3](https://vuejs.org/) | ^3.4 | UI framework, Composition API |
+| [Vite](https://vitejs.dev/) | ^5.x | Bundler, development server |
+| [TypeScript](https://www.typescriptlang.org/) | ^5.x | Typing |
+| [Vue Router 4](https://router.vuejs.org/) | ^4.x | Navigation between screens |
+| [Pinia](https://pinia.vuejs.org/) | ^2.x | State management (game state) |
+| [VueUse](https://vueuse.org/) | ^10.x | Composition utilities |
+| SCSS | — | Styles, CSS variables |
 
-### Бэкенд (рекомендуемый стек для мультиплеера)
-| Технология | Назначение |
+### Backend (recommended multiplayer stack)
+| Technology | Purpose |
 |---|---|
-| [Node.js](https://nodejs.org/) + [Fastify](https://fastify.dev/) | REST API, HTTP-сервер |
-| [Socket.IO](https://socket.io/) или нативный **WebSocket** | Реалтайм бои, синхронизация ходов |
-| [Redis](https://redis.io/) | Хранение игровых сессий, матчмейкинг очередь |
-| [PostgreSQL](https://www.postgresql.org/) | Профили игроков, карты, рейтинг |
-| [Prisma ORM](https://www.prisma.io/) | Работа с БД |
-| JWT | Авторизация игроков |
+| [Node.js](https://nodejs.org/) + [Fastify](https://fastify.dev/) | REST API, HTTP server |
+| [Socket.IO](https://socket.io/) or native **WebSocket** | Real-time battles, turn synchronization |
+| [Redis](https://redis.io/) | Game session storage, matchmaking queue |
+| [PostgreSQL](https://www.postgresql.org/) | Player profiles, cards, ranking |
+| [Prisma ORM](https://www.prisma.io/) | Database access |
+| JWT | Player authentication |
 
-> **Что использует оригинальный HSR на бэкенде?**
-> По данным открытых реверс-инжиниринг проектов (DanhengServer — C#/.NET приватный сервер):
-> - **Транспорт**: KCP протокол (надёжный UDP) + **Protocol Buffers** для сериализации пакетов
-> - **Web API**: ASP.NET Core (HTTP/HTTPS эндпоинты)
-> - **БД**: SQLite + SqlSugar ORM (для приватного сервера), в проде HoYoverse использует собственную инфраструктуру
+> **What does the original HSR use on the backend?**
+> According to public reverse-engineering projects (DanhengServer — a C#/.NET private server):
+> - **Transport**: KCP protocol (reliable UDP) + **Protocol Buffers** for packet serialization
+> - **Web API**: ASP.NET Core (HTTP/HTTPS endpoints)
+> - **Database**: SQLite + SqlSugar ORM (for the private server); HoYoverse uses its own infrastructure in production
 > - **Runtime**: .NET 8.0
-> - Клиент-серверная коммуникация работает через бинарные protobuf-пакеты поверх KCP, а не через обычный WebSocket
+> - Client-server communication uses binary protobuf packets over KCP rather than a standard WebSocket
 >
-> Для нашего фанатского проекта WebSocket + JSON вполне достаточен.
+> WebSocket + JSON is sufficient for our fan project.
 
 ---
 
-## 📁 Структура проекта
+## 📁 Project structure
 
 ```
 cosmicon-roll-on/
 ├── public/
 │   └── favicon.ico
 ├── src/
-│   ├── main.ts                   # Точка входа
-│   ├── App.vue                   # Корневой компонент
+│   ├── main.ts                   # Entry point
+│   ├── App.vue                   # Root component
 │   │
 │   ├── types/
-│   │   └── game.ts               # TypeScript интерфейсы (Card, Dice, BattleState...)
+│   │   └── game.ts               # TypeScript interfaces (Card, Dice, BattleState...)
 │   │
 │   ├── router/
-│   │   └── index.ts              # Vue Router маршруты
+│   │   └── index.ts              # Vue Router routes
 │   │
 │   ├── stores/                   # Pinia stores
-│   │   ├── gameStore.ts          # Основной игровой стейт
-│   │   ├── playerStore.ts        # Профиль игрока, ранг, коллекция
-│   │   └── battleStore.ts        # Стейт текущего боя
+│   │   ├── gameStore.ts          # Main game state
+│   │   ├── playerStore.ts        # Player profile, rank, collection
+│   │   └── battleStore.ts        # Current battle state
 │   │
-│   ├── screens/                  # Полноэкранные страницы
-│   │   ├── LobbyScreen.vue       # Главный экран с ареной
-│   │   ├── MatchmakingScreen.vue # Поиск матча / vs
-│   │   ├── CollectionScreen.vue  # Cosmic Collection (карты + кубики)
-│   │   ├── EditScreen.vue        # Выбор карты для боя
-│   │   ├── BattleScreen.vue      # Боевой экран
-│   │   └── ResultScreen.vue      # Результат матча
+│   ├── screens/                  # Full-screen pages
+│   │   ├── LobbyScreen.vue       # Main screen with the arena
+│   │   ├── MatchmakingScreen.vue # Match search / vs
+│   │   ├── CollectionScreen.vue  # Cosmic Collection (cards + dice)
+│   │   ├── EditScreen.vue        # Battle card selection
+│   │   ├── BattleScreen.vue      # Battle screen
+│   │   └── ResultScreen.vue      # Match result
 │   │
 │   ├── components/
 │   │   ├── dice/
-│   │   │   ├── DiceWidget.vue    # Кубик с анимацией броска
-│   │   │   ├── DiceSelector.vue  # Выбор кубиков в бою
-│   │   │   └── DiceFaceGrid.vue  # Отображение граней кубика
+│   │   │   ├── DiceWidget.vue    # Die with roll animation
+│   │   │   ├── DiceSelector.vue  # Dice selection in battle
+│   │   │   └── DiceFaceGrid.vue  # Dice face display
 │   │   ├── cards/
-│   │   │   ├── CardThumb.vue     # Миниатюра карты в гриде
-│   │   │   ├── CardDetail.vue    # Детальный вид карты
-│   │   │   └── CardBig.vue       # Большая карта (holographic)
+│   │   │   ├── CardThumb.vue     # Card thumbnail in a grid
+│   │   │   ├── CardDetail.vue    # Detailed card view
+│   │   │   └── CardBig.vue       # Large card (holographic)
 │   │   ├── ui/
-│   │   │   ├── HPBar.vue         # Полоса здоровья
-│   │   │   ├── RankBadge.vue     # Значок ранга (Silver/Gold/...)
-│   │   │   ├── TimerBadge.vue    # Таймер ивента
-│   │   │   └── TopBar.vue        # Верхняя панель навигации
+│   │   │   ├── HPBar.vue         # Health bar
+│   │   │   ├── RankBadge.vue     # Rank badge (Silver/Gold/...)
+│   │   │   ├── TimerBadge.vue    # Event timer
+│   │   │   └── TopBar.vue        # Top navigation bar
 │   │   └── battle/
-│   │       ├── EnemyDiceZone.vue # Зона кубиков противника
-│   │       ├── MyDiceZone.vue    # Зона кубиков игрока
-│   │       └── ConfirmButton.vue # Кнопка подтверждения хода
+│   │       ├── EnemyDiceZone.vue # Opponent's dice area
+│   │       ├── MyDiceZone.vue    # Player's dice area
+│   │       └── ConfirmButton.vue # Turn confirmation button
 │   │
 │   ├── composables/
-│   │   ├── useDiceRoll.ts        # Логика броска кубиков
-│   │   ├── useBattleLogic.ts     # Логика боя (ATK/DEF расчёт)
-│   │   ├── useMatchmaking.ts     # WebSocket подключение к матчу
-│   │   └── useCardAbility.ts    # Триггеры способностей карт
+│   │   ├── useDiceRoll.ts        # Dice roll logic
+│   │   ├── useBattleLogic.ts     # Battle logic (ATK/DEF calculation)
+│   │   ├── useMatchmaking.ts     # WebSocket match connection
+│   │   └── useCardAbility.ts    # Card ability triggers
 │   │
 │   ├── assets/
 │   │   ├── styles/
-│   │   │   ├── _variables.scss   # CSS переменные, цвета
-│   │   │   ├── _animations.scss  # Анимации кубиков, карт
-│   │   │   └── global.scss       # Глобальные стили
+│   │   │   ├── _variables.scss   # CSS variables, colors
+│   │   │   ├── _animations.scss  # Dice and card animations
+│   │   │   └── global.scss       # Global styles
 │   │   └── fonts/
 │   │
 │   └── utils/
-│       ├── dice.ts               # Утилиты броска (getRoll, getMax...)
-│       └── battle.ts             # Расчёт урона, эффектов
+│       ├── dice.ts               # Roll utilities (getRoll, getMax...)
+│       └── battle.ts             # Damage and effect calculations
 │
-├── backend/                      # Опционально — Node.js бэкенд
+├── backend/                      # Optional Node.js backend
 │   ├── src/
-│   │   ├── server.ts             # Fastify сервер
+│   │   ├── server.ts             # Fastify server
 │   │   ├── routes/
-│   │   │   ├── auth.ts           # Авторизация
-│   │   │   └── matchmaking.ts    # Очередь матчей
+│   │   │   ├── auth.ts           # Authentication
+│   │   │   └── matchmaking.ts    # Match queue
 │   │   ├── socket/
-│   │   │   └── battleSocket.ts   # WebSocket логика боя
+│   │   │   └── battleSocket.ts   # WebSocket battle logic
 │   │   └── db/
-│   │       └── prisma.ts         # Prisma клиент
+│   │       └── prisma.ts         # Prisma client
 │   ├── prisma/
-│   │   └── schema.prisma         # Схема БД
+│   │   └── schema.prisma         # Database schema
 │   └── package.json
 │
 ├── index.html
@@ -145,96 +145,96 @@ cosmicon-roll-on/
 
 ---
 
-## 🚀 Запуск
+## 🚀 Running
 
 ```bash
-# Установка зависимостей
+# Install dependencies
 npm install
 
-# Dev-сервер
+# Development server
 npm run dev
 
-# Сборка продакшена
+# Production build
 npm run build
 
-# Превью сборки
+# Preview the build
 npm run preview
 ```
 
 ---
 
-## 🎮 Что нужно реализовать
+## 🎮 What needs to be implemented
 
-### ✅ UI (приоритет 1)
-- [ ] Все 6 экранов (Lobby, Matchmaking, Collection, Edit, Battle, Result)
-- [ ] Анимация броска кубиков (CSS transform + transition)
-- [ ] Выбор кубиков в бою (клик → подсветка → счётчик)
-- [ ] Holographic-эффект карт (shimmer анимация)
-- [ ] HP-бары с плавным обновлением
-- [ ] Адаптивный переход между экранами (Vue Router transitions)
+### ✅ UI (priority 1)
+- [ ] All 6 screens (Lobby, Matchmaking, Collection, Edit, Battle, Result)
+- [ ] Dice roll animation (CSS transform + transition)
+- [ ] Dice selection in battle (click → highlight → counter)
+- [ ] Holographic card effect (shimmer animation)
+- [ ] HP bars with smooth updates
+- [ ] Adaptive screen transitions (Vue Router transitions)
 
-### ✅ Игровая логика (приоритет 2)
-- [ ] Механика броска: каждый кубик имеет тип (d4/d6/d8) и цвет (orange/purple/blue)
-- [ ] Выбор до 3 кубиков для атаки/защиты
-- [ ] Расчёт ATK: сумма выбранных кубиков + ATK Level бонусы
-- [ ] Расчёт DEF: уменьшение входящего урона через DEF Level
-- [ ] Способности карт: триггеры на атаку/защиту (Hack, Combo, Strength...)
-- [ ] Призматический кубик: спецспособность (Doctor's Advice и др.)
-- [ ] Ребросок (Reroll): ограниченное количество реброска кубиков
-- [ ] Погодные эффекты: меняются несколько раз за бой
+### ✅ Game logic (priority 2)
+- [ ] Rolling mechanics: each die has a type (d4/d6/d8) and color (orange/purple/blue)
+- [ ] Select up to 3 dice for attack/defense
+- [ ] ATK calculation: sum of selected dice + ATK Level bonuses
+- [ ] DEF calculation: reduce incoming damage through DEF Level
+- [ ] Card abilities: attack/defense triggers (Hack, Combo, Strength...)
+- [ ] Prismatic die: special ability (Doctor's Advice, etc.)
+- [ ] Reroll: a limited number of dice rerolls
+- [ ] Weather effects: change several times per battle
 
-### ✅ Мультиплеер — WebSocket (приоритет 3)
-- [ ] Матчмейкинг: очередь ожидания, поиск соперника
-- [ ] Синхронизация ходов через WebSocket
-- [ ] Таймер хода (по умолчанию ~30 сек)
-- [ ] Ранговая система: Bronze → Silver → Gold → Platinum → Diamond
-- [ ] Friends Duel: приватная комната по коду
+### ✅ Multiplayer — WebSocket (priority 3)
+- [ ] Matchmaking: waiting queue, opponent search
+- [ ] Turn synchronization through WebSocket
+- [ ] Turn timer (approximately 30 seconds by default)
+- [ ] Ranking system: Bronze → Silver → Gold → Platinum → Diamond
+- [ ] Friends Duel: a private room accessed by code
 
-### ✅ Коллекция и прогрессия (приоритет 4)
-- [ ] Карты: сбор, отображение прогресса коллекции
-- [ ] Gild (позолота карты): визуальный апгрейд
-- [ ] Prismatic Dice Index: менеджмент кубиков
-- [ ] Experience Level: прокачка через матчи
+### ✅ Collection and progression (priority 4)
+- [ ] Cards: collection, collection progress display
+- [ ] Gild (card gilding): visual upgrade
+- [ ] Prismatic Dice Index: dice management
+- [ ] Experience Level: leveling up through matches
 
 ---
 
-## 🔌 API эндпоинты (бэкенд)
+## 🔌 API endpoints (backend)
 
 ```
-POST /api/auth/login          # Авторизация
-GET  /api/player/profile      # Профиль игрока
-GET  /api/player/collection   # Коллекция карт и кубиков
-POST /api/matchmaking/join    # Войти в очередь матча
-POST /api/matchmaking/leave   # Покинуть очередь
+POST /api/auth/login          # Authentication
+GET  /api/player/profile      # Player profile
+GET  /api/player/collection   # Card and dice collection
+POST /api/matchmaking/join    # Join the matchmaking queue
+POST /api/matchmaking/leave   # Leave the queue
 
-WS   /ws/battle/:roomId       # WebSocket соединение боя
+WS   /ws/battle/:roomId       # Battle WebSocket connection
 ```
 
-### WebSocket события боя
+### WebSocket battle events
 ```typescript
-// Клиент → Сервер
-'dice:roll'        // Бросок кубиков
-'dice:select'      // Выбор кубиков
-'dice:reroll'      // Ребросок
-'turn:confirm'     // Подтверждение хода
+// Client → Server
+'dice:roll'        // Roll dice
+'dice:select'      // Select dice
+'dice:reroll'      // Reroll
+'turn:confirm'     // Confirm turn
 
-// Сервер → Клиент
-'turn:start'       // Начало хода (с кубиками)
-'turn:result'      // Результат хода (урон, эффекты)
-'battle:end'       // Конец боя (победа/поражение)
-'weather:change'   // Смена погодного эффекта
+// Server → Client
+'turn:start'       // Turn start (with dice)
+'turn:result'      // Turn result (damage, effects)
+'battle:end'       // Battle end (victory/defeat)
+'weather:change'   // Weather effect change
 ```
 
 ---
 
-## 📌 Примечания
+## 📌 Notes
 
-- Проект является **фанатским** и не аффилирован с HoYoverse
-- Используй только оригинальные ассеты или свои — не копируй текстуры/модели из игры
-- Для изучения механик можно использовать публичные вики и скриншоты
+- This is a **fan project** and is not affiliated with HoYoverse
+- Use only original assets or your own; do not copy textures/models from the game
+- Public wikis and screenshots may be used to study mechanics
 
 ---
 
-## 📄 Лицензия
+## 📄 License
 
-MIT — используй свободно в некоммерческих целях.
+MIT — use freely for noncommercial purposes.
