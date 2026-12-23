@@ -237,4 +237,4 @@ WS   /ws/battle/:roomId       # Battle WebSocket connection
 
 ## 📄 License
 
-MIT — use freely for noncommercial purposes.
+This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
